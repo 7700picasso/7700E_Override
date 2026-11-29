@@ -743,7 +743,7 @@ void autonomous(void) {
 			drive(100, 100, 200);
 			driveBrake();
 			wait(500, msec);
-			drive(-100, -100, 500);
+			drive(-100, -100, 600);
 			driveBrake();
 			// wait(500, msec);
 			// drive(100, 100, 100);
@@ -769,11 +769,18 @@ void autonomous(void) {
 			liftDOWN(45, 700);
 			liftBreak();
 			clamp();
+			wait(100, msec);
+			liftUP();
+			wait(250, msec);
+			liftBreak();
 			wait(250, msec);
 			inchDrive(-14);
 
 			//test
 			turnPID(-50);
+			liftDOWN(70, 200);
+			wait(250, msec);
+			liftBreak();
 			inchDrive(24);
 			clamp();
 			liftUP();
@@ -784,7 +791,7 @@ void autonomous(void) {
 			liftDOWN(70, 700);
 			liftBreak();
 			clamp();
-			inchDrive(-25);
+			inchDrive(-27);
 			turnPID(-37);
 			inchDrive(38);
 			wait(500, msec);
@@ -805,7 +812,10 @@ void autonomous(void) {
 			drive(-50, -50, 1500);
 			inchDrive(7);
 			turnPID(-90);
-			inchDrive(20);
+			liftDOWN(70, 200);
+			wait(250, msec);
+			liftBreak();
+			inchDrive(25);
 			clamp();
 			wait(100, msec);
 			inchDrive(-18);
@@ -818,7 +828,26 @@ void autonomous(void) {
 			wait(200, msec);
 			liftBreak();
 			clamp();
-
+			wait(100, msec);
+			drive(-50, -50, 1500);
+			liftDOWN(70, 200);
+			wait(600, msec);
+			liftBreak();
+			inchDrive(7);
+			turnPID(-90);
+			inchDrive(25);
+			clamp();
+			wait(100, msec);
+			inchDrive(-18);
+			turnPID(90);
+			liftUP();
+			wait(1000, msec);
+			liftBreak();
+			inchDrive(33);
+			liftDOWN(70, 200);
+			wait(200, msec);
+			liftBreak();
+			clamp();
 
 
 
@@ -892,7 +921,7 @@ void usercontrol(void) {
 // Main will set up the competition functions and callbacks.
 //
 int main() {
-	printf("test\n");
+	printf("hihihi\n");
   // Set up callbacks for autonomous and dricver control periods.
   Competition.autonomous(autonomous);
   Competition.drivercontrol(usercontrol);
