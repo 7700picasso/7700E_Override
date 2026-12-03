@@ -82,6 +82,16 @@ void liftDOWN(int speed, int wt){
 	wait(wt, msec);
 }
 
+void downLift(){
+	while(DR4BL.current(amp) < 1){
+		DR4BL.spin(forward, 60, pct);
+		DR4BR.spin(forward, 60, pct);
+	}
+	DR4BL.stop(brake);
+	DR4BR.stop(brake);
+	printf("liftstop\n");
+}
+
 void liftDOWN(int speed){
 	DR4BR.spin(forward, speed, pct);
 	DR4BL.spin(forward, speed, pct);
@@ -429,7 +439,11 @@ void inchDrive(double target, double timeout = 1550){
 	timer turnTime; 
 	turnTime.reset();
 
-	while(fabs(error) >= accuracy && turnTime.time() < timeout){
+	while(fabs(error) >= accuracy){
+		if (turnTime.time() > timeout) {
+			printf("inchDrive %.2f timed out\n", target);
+			break;
+		}
 		drive(speed, speed, 10);
 		position = LeftFront.position(rev)*3.14*3.25*1.8;
 		error = target - position;
@@ -441,6 +455,9 @@ void inchDrive(double target, double timeout = 1550){
 		}
 	}
 	driveBrake();
+	printf("target: %.2f  actual: %.2f\n", target, LeftFront.position(rev)*3.14*3.25*1.8);
+	// wait(1000, msec);
+	// printf("target: %.2f  actual 2: %.2f\n", target, LeftFront.position(rev)*3.14*3.25*1.8);
 }
 
 
@@ -554,7 +571,7 @@ void autonomous(void) {
 
 			//toggle
 			//wait(500, msec);
-			drive(100, 100, 100);
+			drive(75, 75, 200);
 			driveBrake();
 			wait(200, msec);
 			drive(-100, -100, 300);
@@ -579,7 +596,7 @@ void autonomous(void) {
 			driveBrake();
 			
 			// // //place down pre-load(yellow facing up)
-			liftDOWN(45, 700);
+			downLift();
 			liftBreak();
 			clamp();
 			wait(100, msec);
@@ -590,10 +607,10 @@ void autonomous(void) {
 
 			//test
 			turnPID(53);
-			liftDOWN(70, 200);
+			downLift();
 			wait(250, msec);
 			liftBreak();
-			inchDrive(26.5);
+			inchDrive(25);
 			clamp();
 			liftUP();
 			wait(700, msec);
@@ -601,7 +618,7 @@ void autonomous(void) {
 			inchDrive(-23.5);
 			turnPID(-53);
 			inchDrive(18);
-			liftDOWN(70, 400);
+			downLift();
 			wait(100, msec);
 			liftBreak();
 			clamp();
@@ -637,7 +654,7 @@ void autonomous(void) {
 			inchDrive(15);
 			driveBrake();
 			//place down pre-load(yellow facing up)
-			liftDOWN(45, 500);
+			downLift();
 			wait(500, msec);
 			liftBreak();
 			clamp();
@@ -663,7 +680,7 @@ void autonomous(void) {
 			inchDrive(15);
 			driveBrake();
 			//place down cup+pin
-			liftDOWN(45, 500);
+			downLift();
 			wait(500, msec);
 			liftBreak();
 			clamp();
@@ -672,14 +689,7 @@ void autonomous(void) {
 		case 2: 
 			//code 2: SINGLE ROBOT AUTON - Both side
 			Brain.Screen.printAt(1, 220, "auton 2 is running");
-			// liftUP();
-			// wait(1000, msec);
-			// liftBreak();
-			// inchDrive(5);
-			// liftDOWN();
-			// wait(1000, msec);
-			// liftBreak();
-			//clamp();
+			downLift();
 			break;
 		
 		case 3:
@@ -710,7 +720,7 @@ void autonomous(void) {
 			driveBrake();
 			
 			// // //place down pre-load(yellow facing up)
-			liftDOWN(45, 700);
+			downLift();
 			liftBreak();
 			clamp();
 			inchDrive(-20);
@@ -725,7 +735,7 @@ void autonomous(void) {
 			inchDrive(-27);
 			turnPID(50);
 			inchDrive(20);
-			liftDOWN(70, 400);
+			downLift();
 			clamp();
 
 			
@@ -772,7 +782,7 @@ void autonomous(void) {
 			driveBrake();
 			
 			// // //place down pre-load(yellow facing up)
-			liftDOWN(45, 700);
+			downLift();
 			liftBreak();
 			clamp();
 			wait(100, msec);
@@ -783,8 +793,8 @@ void autonomous(void) {
 			inchDrive(-14);
 
 			//test
-			turnPID(-50);
-			liftDOWN(70, 200);
+			turnPID(-49);
+			liftDOWN(70, 300);
 			wait(250, msec);
 			liftBreak();
 			inchDrive(24);
@@ -794,11 +804,11 @@ void autonomous(void) {
 			liftBreak();
 			turnPID(110);
 			inchDrive(15);
-			liftDOWN(70, 700);
+			downLift();
 			liftBreak();
 			clamp();
-			inchDrive(-27);
-			turnPID(-36);
+			inchDrive(-26);
+			turnPID(-39);
 			inchDrive(39);
 			wait(500, msec);
 			clamp();
@@ -810,7 +820,7 @@ void autonomous(void) {
 			wait(800, msec);
 			liftBreak();
 			inchDrive(20);
-			liftDOWN(70, 200);
+			downLift();
 			wait(400, msec);
 			liftBreak();
 			clamp();
@@ -818,25 +828,27 @@ void autonomous(void) {
 			drive(-50, -50, 1500);
 			inchDrive(7);
 			turnPID(-90);
-			liftDOWN(70, 200);
+			liftDOWN(70, 300);
+			wait(250, msec);
+			liftBreak();
 			wait(250, msec);
 			liftBreak();
 			inchDrive(25);
 			clamp();
 			wait(100, msec);
-			inchDrive(-18);
+			inchDrive(-20);
 			turnPID(90);
 			liftUP();
 			wait(1000, msec);
 			liftBreak();
 			inchDrive(33);
-			liftDOWN(70, 200);
+			downLift();
 			wait(200, msec);
 			liftBreak();
 			clamp();
 			wait(100, msec);
 			drive(-50, -50, 1500);
-			liftDOWN(70, 200);
+			downLift();
 			wait(600, msec);
 			liftBreak();
 			inchDrive(7);
@@ -844,19 +856,21 @@ void autonomous(void) {
 			inchDrive(25);
 			clamp();
 			wait(100, msec);
-			inchDrive(-18);
+			inchDrive(-20);
 			turnPID(90);
 			liftUP();
 			wait(1000, msec);
 			liftBreak();
 			inchDrive(33);
-			liftDOWN(70, 200);
+			liftDOWN(70, 300);
+			wait(250, msec);
+			liftBreak();
 			wait(200, msec);
 			liftBreak();
 			clamp();
 			inchDrive(-10);
 			turnPID(45);
-			inchDrive(40);
+			inchDrive(30);
 
 
 			
