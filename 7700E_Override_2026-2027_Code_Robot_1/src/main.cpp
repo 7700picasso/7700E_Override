@@ -596,7 +596,8 @@ void autonomous(void) {
 			driveBrake();
 			
 			// // //place down pre-load(yellow facing up)
-			downLift();
+			liftDOWN(70, 200);
+			wait(500, msec);
 			liftBreak();
 			clamp();
 			wait(100, msec);
@@ -606,11 +607,11 @@ void autonomous(void) {
 			inchDrive(-20);
 
 			//test
-			turnPID(53);
-			downLift();
+			turnPID(49);
+			liftDOWN(70, 200);
 			wait(250, msec);
 			liftBreak();
-			inchDrive(25);
+			inchDrive(26.5);
 			clamp();
 			liftUP();
 			wait(700, msec);
@@ -629,59 +630,62 @@ void autonomous(void) {
 			//code 1: 15sec RIGHT SIDE
 
 			//toggle
-			wait(500, msec);
-			drive(100, 100, 100);
+			//wait(500, msec);
+			drive(75, 75, 200);
 			driveBrake();
-			wait(500, msec);
-			drive(-100, -100, 100);
+			wait(200, msec);
+			drive(-100, -100, 300);
 			driveBrake();
-			wait(500, msec);
-			drive(100, 100, 100);
-			driveBrake();
-			wait(500, msec);
-			drive(-100, -100, 200);
-			driveBrake();
+			wait(250, msec);
+			// drive(50, 50, 100);
+			// driveBrake();
+			// wait(200, msec);
+			// drive(-100, -100, 300);
+			// driveBrake();
+			// wait(500, msec);
+			// drive(100, 100, 100);
+			// driveBrake();
+			// wait(500, msec);
+			// drive(-100, -100, 500);
+			// driveBrake();
 			wait(100, msec);
 			//drive to alliance goal
-			inchDrive(2);
+			inchDrive(17.5);
+			//driveBrake();
 			liftUP();
 			wait(500, msec);
 			liftBreak();
-			inchDrive(17);
+			//wait(100, msec);
+			turnPID(88);
+			//driveBrake();
+			inchDrive(18);
+			printf("finished\n");
 			driveBrake();
-			turnPID(90);
-			driveBrake();
-			inchDrive(15);
-			driveBrake();
-			//place down pre-load(yellow facing up)
+			
+			// // //place down pre-load(yellow facing up)
 			downLift();
-			wait(500, msec);
 			liftBreak();
 			clamp();
-			//TESTING
-			//drive to yellow pin and cup
+			wait(100, msec);
+			liftUP();
 			wait(250, msec);
-			inchDrive(-15);
-			driveBrake();
-			turnPID(45);
-			driveBrake();
-			inchDrive(34);
-			//grab
-			driveBrake();
+			liftBreak();
+			wait(250, msec);
+			inchDrive(-14);
+
+			//test
+			turnPID(-47);
+			liftDOWN(70, 300);
+			wait(250, msec);
+			liftBreak();
+			inchDrive(23);
 			clamp();
 			liftUP();
-			wait(500, msec);
-			driveBrake();
-			//drive to neutral goal
-			inchDrive(-34);
-			driveBrake();
-			turnPID(-135);
-			driveBrake();
+			wait(600, msec);
+			liftBreak();
+			turnPID(110);
 			inchDrive(15);
-			driveBrake();
-			//place down cup+pin
 			downLift();
-			wait(500, msec);
 			liftBreak();
 			clamp();
 			break;
@@ -756,11 +760,17 @@ void autonomous(void) {
 			Brain.Screen.printAt(1, 220, "auton 3 is running");
 			//toggle
 			//wait(500, msec);
-			drive(100, 100, 200);
+			drive(75, 75, 200);
 			driveBrake();
-			wait(500, msec);
-			drive(-100, -100, 600);
+			wait(200, msec);
+			drive(-100, -100, 300);
 			driveBrake();
+			wait(250, msec);
+			// drive(50, 50, 100);
+			// driveBrake();
+			// wait(200, msec);
+			// drive(-100, -100, 300);
+			// driveBrake();
 			// wait(500, msec);
 			// drive(100, 100, 100);
 			// driveBrake();
@@ -769,7 +779,7 @@ void autonomous(void) {
 			// driveBrake();
 			wait(100, msec);
 			//drive to alliance goal
-			inchDrive(16.5);
+			inchDrive(18.5);
 			//driveBrake();
 			liftUP();
 			wait(500, msec);
@@ -793,7 +803,7 @@ void autonomous(void) {
 			inchDrive(-14);
 
 			//test
-			turnPID(-49);
+			turnPID(-53);
 			liftDOWN(70, 300);
 			wait(250, msec);
 			liftBreak();
@@ -807,9 +817,9 @@ void autonomous(void) {
 			downLift();
 			liftBreak();
 			clamp();
-			inchDrive(-26);
+			inchDrive(-25);
 			turnPID(-39);
-			inchDrive(39);
+			inchDrive(36);
 			wait(500, msec);
 			clamp();
 			wait(100, msec);
@@ -836,7 +846,7 @@ void autonomous(void) {
 			inchDrive(25);
 			clamp();
 			wait(100, msec);
-			inchDrive(-20);
+			inchDrive(-23);
 			turnPID(90);
 			liftUP();
 			wait(1000, msec);
@@ -848,7 +858,7 @@ void autonomous(void) {
 			clamp();
 			wait(100, msec);
 			drive(-50, -50, 1500);
-			downLift();
+			liftDOWN(70, 200);
 			wait(600, msec);
 			liftBreak();
 			inchDrive(7);
@@ -869,8 +879,9 @@ void autonomous(void) {
 			liftBreak();
 			clamp();
 			inchDrive(-10);
-			turnPID(45);
+			turnPID(60);
 			inchDrive(30);
+			inchDrive(20);
 
 
 			
@@ -943,7 +954,7 @@ void usercontrol(void) {
 // Main will set up the competition functions and callbacks.
 //
 int main() {
-	printf("hihihi\n");
+	printf("dih\n");
   // Set up callbacks for autonomous and dricver control periods.
   Competition.autonomous(autonomous);
   Competition.drivercontrol(usercontrol);
