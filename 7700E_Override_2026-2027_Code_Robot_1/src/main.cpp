@@ -779,7 +779,7 @@ void autonomous(void) {
 			// driveBrake();
 			wait(100, msec);
 			//drive to alliance goal
-			inchDrive(18.5);
+			inchDrive(15.5);
 			//driveBrake();
 			liftUP();
 			wait(500, msec);
@@ -787,7 +787,7 @@ void autonomous(void) {
 			//wait(100, msec);
 			turnPID(88);
 			//driveBrake();
-			inchDrive(19);
+			inchDrive(18);
 			printf("finished\n");
 			driveBrake();
 			
@@ -800,24 +800,25 @@ void autonomous(void) {
 			wait(250, msec);
 			liftBreak();
 			wait(250, msec);
-			inchDrive(-14);
+			inchDrive(-12);
 
 			//test
-			turnPID(-53);
+			turnPID(-51);
 			liftDOWN(70, 300);
 			wait(250, msec);
 			liftBreak();
-			inchDrive(24);
+			inchDrive(26);
 			clamp();
+			inchDrive(4);
 			liftUP();
 			wait(600, msec);
 			liftBreak();
-			turnPID(110);
+			turnPID(130);
 			inchDrive(15);
 			downLift();
 			liftBreak();
 			clamp();
-			inchDrive(-25);
+			inchDrive(-26);
 			turnPID(-39);
 			inchDrive(36);
 			wait(500, msec);
