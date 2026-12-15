@@ -202,7 +202,7 @@ void checkAutonTouch() {
 color getTempColor(double tempC) {
   if (tempC <= 30.0) {
     return color::green;
-  } else if (tempC < 40.0) {
+  } else if (tempC < 45.0) {
     return color::yellow;
   } else {
     return color::red;
@@ -779,7 +779,7 @@ void autonomous(void) {
 			// driveBrake();
 			wait(100, msec);
 			//drive to alliance goal
-			inchDrive(15.5);
+			inchDrive(17.5);
 			//driveBrake();
 			liftUP();
 			wait(500, msec);
@@ -807,20 +807,20 @@ void autonomous(void) {
 			liftDOWN(70, 300);
 			wait(250, msec);
 			liftBreak();
-			inchDrive(26);
+			inchDrive(23);
 			clamp();
-			inchDrive(4);
+			inchDrive(8);
 			liftUP();
 			wait(600, msec);
 			liftBreak();
 			turnPID(130);
-			inchDrive(15);
+			inchDrive(18);
 			downLift();
 			liftBreak();
 			clamp();
 			inchDrive(-26);
 			turnPID(-39);
-			inchDrive(36);
+			inchDrive(37);
 			wait(500, msec);
 			clamp();
 			wait(100, msec);
@@ -846,8 +846,8 @@ void autonomous(void) {
 			liftBreak();
 			inchDrive(25);
 			clamp();
-			wait(100, msec);
-			inchDrive(-23);
+			wait(500, msec);
+			inchDrive(-18);
 			turnPID(90);
 			liftUP();
 			wait(1000, msec);
@@ -864,10 +864,10 @@ void autonomous(void) {
 			liftBreak();
 			inchDrive(7);
 			turnPID(-90);
-			inchDrive(25);
+			inchDrive(28);
 			clamp();
-			wait(100, msec);
-			inchDrive(-20);
+			wait(500, msec);
+			inchDrive(-18);
 			turnPID(90);
 			liftUP();
 			wait(1000, msec);
