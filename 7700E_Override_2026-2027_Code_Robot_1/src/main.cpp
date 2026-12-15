@@ -932,7 +932,7 @@ void usercontrol(void) {
 
 	
 	if (Controller.ButtonR2.pressing()){
-		liftDOWN(80);
+		liftDOWN(50);
 	}else if (Controller.ButtonR1.pressing()){
 		liftUP();
 	}else{
