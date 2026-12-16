@@ -33,7 +33,7 @@ inertial gyroturn = inertial(PORT21);
 double pi = 3.14;
 double d = 3.25;
 double g = 0.6;
-int selectedAuton = 0;
+int selectedAuton = 5;
 int AutonMin = 0;
 int AutonMax = 5;
 int count = 0;
@@ -792,7 +792,8 @@ void autonomous(void) {
 			driveBrake();
 			
 			// // //place down pre-load(yellow facing up)
-			downLift();
+			liftDOWN(40, 200);
+			wait(300, msec);
 			liftBreak();
 			clamp();
 			wait(100, msec);
@@ -818,9 +819,9 @@ void autonomous(void) {
 			downLift();
 			liftBreak();
 			clamp();
-			inchDrive(-26);
+			inchDrive(-25);
 			turnPID(-39);
-			inchDrive(37);
+			inchDrive(36);
 			wait(500, msec);
 			clamp();
 			wait(100, msec);
@@ -844,7 +845,7 @@ void autonomous(void) {
 			liftBreak();
 			wait(250, msec);
 			liftBreak();
-			inchDrive(25);
+			inchDrive(27);
 			clamp();
 			wait(500, msec);
 			inchDrive(-18);
