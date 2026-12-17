@@ -202,7 +202,7 @@ void checkAutonTouch() {
 color getTempColor(double tempC) {
   if (tempC <= 30.0) {
     return color::green;
-  } else if (tempC < 45.0) {
+  } else if (tempC < 50.0) {
     return color::yellow;
   } else {
     return color::red;
@@ -808,7 +808,7 @@ void autonomous(void) {
 			liftDOWN(70, 300);
 			wait(250, msec);
 			liftBreak();
-			inchDrive(23);
+			inchDrive(24);
 			clamp();
 			inchDrive(8);
 			liftUP();
@@ -838,7 +838,7 @@ void autonomous(void) {
 			clamp();
 			wait(100, msec);
 			drive(-50, -50, 1500);
-			inchDrive(7);
+			inchDrive(4);
 			turnPID(-90);
 			liftDOWN(70, 300);
 			wait(250, msec);
@@ -880,10 +880,12 @@ void autonomous(void) {
 			wait(200, msec);
 			liftBreak();
 			clamp();
-			inchDrive(-10);
+			inchDrive(-30);
+			inchDrive(8);
 			turnPID(60);
+			inchDrive(40);
 			inchDrive(30);
-			inchDrive(20);
+			
 
 
 			
