@@ -33,7 +33,7 @@ inertial gyroturn = inertial(PORT21);
 double pi = 3.14;
 double d = 3.25;
 double g = 0.6;
-int selectedAuton = 0;
+int selectedAuton = 5;
 int AutonMin = 0;
 int AutonMax = 5;
 int count = 0;
@@ -583,7 +583,7 @@ void autonomous(void) {
 			drive(-100, -100, 300);
 			driveBrake();
 			//drive to alliance goal
-			inchDrive(18.5);
+			inchDrive(21);
 			//driveBrake();
 			liftUP();
 			wait(500, msec);
@@ -611,7 +611,7 @@ void autonomous(void) {
 			liftDOWN(70, 200);
 			wait(250, msec);
 			liftBreak();
-			inchDrive(26.5);
+			inchDrive(27.5);
 			clamp();
 			liftUP();
 			wait(700, msec);
@@ -623,6 +623,7 @@ void autonomous(void) {
 			wait(100, msec);
 			liftBreak();
 			clamp();
+			inchDrive(-20);
 
 			break;
 		
@@ -760,17 +761,19 @@ void autonomous(void) {
 			Brain.Screen.printAt(1, 220, "auton 3 is running");
 			//toggle
 			//wait(500, msec);
-			drive(75, 75, 200);
+			drive(75, 75, 300);
 			driveBrake();
 			wait(200, msec);
 			drive(-100, -100, 300);
 			driveBrake();
 			wait(250, msec);
-			liftUP();
+			drive(50, 50, 100);
+			driveBrake();
 			wait(200, msec);
-			liftBreak();
+			drive(-100, -100, 300);
+			driveBrake();
 			//drive to alliance goal
-			inchDrive(16.5);
+			inchDrive(18.5);
 			liftUP();
 			wait(500, msec);
 			liftBreak();
