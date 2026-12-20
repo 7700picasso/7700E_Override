@@ -571,7 +571,7 @@ void autonomous(void) {
 
 			//toggle
 			//wait(500, msec);
-			drive(75, 75, 200);
+			drive(75, 75, 300);
 			driveBrake();
 			wait(200, msec);
 			drive(-100, -100, 300);
@@ -771,18 +771,15 @@ void autonomous(void) {
 			liftBreak();
 			//drive to alliance goal
 			inchDrive(16.5);
-			//driveBrake();
 			liftUP();
 			wait(500, msec);
 			liftBreak();
-			//wait(100, msec);
 			turnPID(88);
-			//driveBrake();
 			inchDrive(18);
 			printf("finished\n");
 			driveBrake();
 			
-			// // //place down pre-load(yellow facing up)
+			//place down pre-load
 			liftDOWN(40, 200);
 			wait(300, msec);
 			liftBreak();
@@ -794,14 +791,16 @@ void autonomous(void) {
 			wait(250, msec);
 			inchDrive(-12);
 
-			//test
+			//get yellow cup and pin
 			turnPID(-51);
 			liftDOWN(70, 300);
 			wait(250, msec);
 			liftBreak();
 			inchDrive(24);
 			clamp();
+			wait(100, msec);
 			inchDrive(8);
+			// Place yellow pin and cup down
 			liftUP();
 			wait(600, msec);
 			liftBreak();
@@ -810,6 +809,7 @@ void autonomous(void) {
 			downLift();
 			liftBreak();
 			clamp();
+			// Get second yellow pin and cup
 			inchDrive(-27);
 			turnPID(-39);
 			inchDrive(35.5);
@@ -822,11 +822,13 @@ void autonomous(void) {
 			liftUP();
 			wait(800, msec);
 			liftBreak();
+			// place it down
 			inchDrive(20);
 			downLift();
 			wait(400, msec);
 			liftBreak();
 			clamp();
+			// place it down
 			wait(100, msec);
 			drive(-50, -50, 1500);
 			inchDrive(6);
@@ -836,6 +838,7 @@ void autonomous(void) {
 			liftBreak();
 			wait(250, msec);
 			liftBreak();
+			// place it down
 			inchDrive(27);
 			clamp();
 			wait(500, msec);
@@ -851,6 +854,7 @@ void autonomous(void) {
 			liftBreak();
 			clamp();
 			wait(100, msec);
+			// Get 2nd Match load
 			drive(-50, -50, 1500);
 			liftDOWN(70, 200);
 			wait(600, msec);
@@ -866,6 +870,7 @@ void autonomous(void) {
 			liftUP();
 			wait(1300, msec);
 			liftBreak();
+			// Place it down
 			inchDrive(36);
 			liftDOWN(70, 300);
 			wait(250, msec);
@@ -873,6 +878,7 @@ void autonomous(void) {
 			wait(200, msec);
 			liftBreak();
 			clamp();
+			//Park
 			inchDrive(-30);
 			inchDrive(12);
 			turnPID(60);
